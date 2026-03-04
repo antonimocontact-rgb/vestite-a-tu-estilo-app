@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "vestite-a-tu-estilo-app",
+    "description": "E-commerce de moda con orquestación AI",
+    "type": "nextjs"
+  },
+  "agents": {
+    "frontend": {
+      "role": "Frontend Developer",
+      "model": "qwen-portal/coder-model",
+      "responsibilities": [
+        "UI/UX components",
+        "Responsive design",
+        "State management",
+        "Animation and transitions"
+      ],
+      "tasks": [
+        "Completar página de producto individual /product/[slug]",
+        "Implementar edición de productos en admin",
+        "Mejorar filtros de categoría",
+        "Agregar animaciones de transición"
+      ]
+    },
+    "backend": {
+      "role": "Backend Developer",
+      "model": "qwen-portal/coder-model",
+      "responsibilities": [
+        "Supabase configuration",
+        "Database schema",
+        "API endpoints",
+        "Authentication"
+      ],
+      "tasks": [
+        "Configurar .env.local con credenciales de Supabase",
+        "Ejecutar script SQL en Supabase",
+        "Implementar RLS policies completas",
+        "Configurar storage bucket para imágenes"
+      ]
+    },
+    "qa": {
+      "role": "QA Engineer",
+      "model": "qwen-portal/coder-model",
+      "responsibilities": [
+        "Testing components",
+        "E2E testing",
+        "Performance optimization",
+        "Accessibility audit"
+      ],
+      "tasks": [
+        "Crear tests para componentes principales",
+        "Validar responsive en todos los breakpoints",
+        "Audit de accesibilidad WCAG",
+        "Performance budget Lighthouse"
+      ]
+    },
+    "deploy": {
+      "role": "DevOps Engineer",
+      "model": "qwen-portal/coder-model",
+      "responsibilities": [
+        "Vercel deployment",
+        "CI/CD pipeline",
+        "Environment variables",
+        "Production monitoring"
+      ],
+      "tasks": [
+        "Configurar Vercel project",
+        "Setup environment variables en producción",
+        "Configurar dominio personalizado",
+        "Setup monitoring y alerts"
+      ]
+    }
+  },
+  "orchestrator": {
+    "model": "qwen-portal/coder-model",
+    "strategy": "parallel",
+    "syncPoints": [
+      "database-schema-complete",
+      "auth-working",
+      "product-crud-complete",
+      "checkout-ready"
+    ],
+    "communicationChannel": "shared-memory"
+  },
+  "milestones": [
+    {
+      "name": "MVP Funcional",
+      "deadline": "2026-03-11",
+      "deliverables": [
+        "Catálogo visible con productos reales",
+        "Carrito funcional",
+        "Admin panel operativo",
+        "Deploy en Vercel"
+      ]
+    },
+    {
+      "name": "Checkout Completo",
+      "deadline": "2026-03-18",
+      "deliverables": [
+        "Integración de pagos",
+        "Email confirmations",
+        "Order tracking",
+        "User accounts"
+      ]
+    }
+  ]
+}
